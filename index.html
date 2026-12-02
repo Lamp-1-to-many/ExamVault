@@ -7,7 +7,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>ExamVault — MCQ Question Bank, Practice &amp; Mock Test</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M19 33l9 9 18-19' fill='none' stroke='%23ffffff' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23ffffff' stroke='%23e2e8f0' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Cpath d='M22 33l7 7 13-14' fill='none' stroke='%23ffffff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -115,11 +115,208 @@
       from { opacity: 0; }
       to { opacity: 1; }
     }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    /* Hide scrollbars everywhere while keeping scrolling functional */
+    *, *::before, *::after {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    /* =====================================================================
+       THEMES: Light (default), Dark, Sepia, Greyscale
+       ===================================================================== */
+    html[data-theme="greyscale"] {
+      filter: grayscale(100%);
+    }
+
+    /* Dark Mode */
+    html[data-theme="dark"] body {
+      background: #0b1120 !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] header,
+    html[data-theme="dark"] #mobile-bottom-nav {
+      background-color: rgba(15, 23, 42, 0.88) !important;
+      border-color: rgba(51, 65, 85, 0.85) !important;
+    }
+    html[data-theme="dark"] #settings-dropdown,
+    html[data-theme="dark"] #fab-menu,
+    html[data-theme="dark"] #modal-box,
+    html[data-theme="dark"] .bg-white,
+    html[data-theme="dark"] .bg-white\/95,
+    html[data-theme="dark"] .bg-white\/85,
+    html[data-theme="dark"] .bg-white\/80 {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    html[data-theme="dark"] .bg-slate-50,
+    html[data-theme="dark"] .bg-slate-50\/70,
+    html[data-theme="dark"] .bg-slate-50\/90,
+    html[data-theme="dark"] .bg-slate-100,
+    html[data-theme="dark"] .bg-slate-100\/80 {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] .bg-slate-200 {
+      background-color: #334155 !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .text-slate-900,
+    html[data-theme="dark"] .text-slate-800 {
+      color: #f8fafc !important;
+    }
+    html[data-theme="dark"] .text-slate-700,
+    html[data-theme="dark"] .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .text-slate-500,
+    html[data-theme="dark"] .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .border-slate-100,
+    html[data-theme="dark"] .border-slate-200,
+    html[data-theme="dark"] .border-slate-200\/80,
+    html[data-theme="dark"] .border-slate-200\/90,
+    html[data-theme="dark"] .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #334155 !important;
+    }
+    html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+    html[data-theme="dark"] .bg-indigo-50,
+    html[data-theme="dark"] .bg-indigo-50\/60,
+    html[data-theme="dark"] .bg-indigo-50\/70 {
+      background-color: rgba(79, 70, 229, 0.22) !important;
+    }
+    html[data-theme="dark"] .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    html[data-theme="dark"] .bg-rose-50,
+    html[data-theme="dark"] .bg-rose-50\/60,
+    html[data-theme="dark"] .bg-rose-50\/70 {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+    }
+    html[data-theme="dark"] .bg-amber-50,
+    html[data-theme="dark"] .bg-amber-50\/60,
+    html[data-theme="dark"] .bg-amber-50\/70 {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+    html[data-theme="dark"] .bg-violet-50 {
+      background-color: rgba(139, 92, 246, 0.2) !important;
+    }
+    html[data-theme="dark"] .text-indigo-700,
+    html[data-theme="dark"] .text-indigo-600 {
+      color: #a5b4fc !important;
+    }
+    html[data-theme="dark"] .text-emerald-900,
+    html[data-theme="dark"] .text-emerald-800,
+    html[data-theme="dark"] .text-emerald-700 {
+      color: #6ee7b7 !important;
+    }
+    html[data-theme="dark"] .text-rose-900,
+    html[data-theme="dark"] .text-rose-700,
+    html[data-theme="dark"] .text-rose-600 {
+      color: #fda4af !important;
+    }
+    html[data-theme="dark"] .text-amber-900 {
+      color: #fcd34d !important;
+    }
+    html[data-theme="dark"] .text-violet-700,
+    html[data-theme="dark"] .text-violet-600 {
+      color: #c4b5fd !important;
+    }
+    html[data-theme="dark"] .rich-content code:not(pre code) {
+      background-color: #0f172a;
+      color: #f472b6;
+    }
+    html[data-theme="dark"] .rich-content th {
+      background-color: #0f172a;
+    }
+    html[data-theme="dark"] .rich-content th,
+    html[data-theme="dark"] .rich-content td {
+      border-color: #475569;
+    }
+
+    /* Sepia Mode */
+    html[data-theme="sepia"] body {
+      background: #f4ecd8 !important;
+      color: #433422 !important;
+    }
+    html[data-theme="sepia"] header,
+    html[data-theme="sepia"] #mobile-bottom-nav {
+      background-color: rgba(248, 241, 225, 0.9) !important;
+      border-color: #dfd3bc !important;
+    }
+    html[data-theme="sepia"] #settings-dropdown,
+    html[data-theme="sepia"] #fab-menu,
+    html[data-theme="sepia"] #modal-box,
+    html[data-theme="sepia"] .bg-white,
+    html[data-theme="sepia"] .bg-white\/95,
+    html[data-theme="sepia"] .bg-white\/85,
+    html[data-theme="sepia"] .bg-white\/80 {
+      background-color: #fbf6ea !important;
+      border-color: #dfd3bc !important;
+      color: #433422 !important;
+    }
+    html[data-theme="sepia"] .bg-slate-50,
+    html[data-theme="sepia"] .bg-slate-50\/70,
+    html[data-theme="sepia"] .bg-slate-50\/90,
+    html[data-theme="sepia"] .bg-slate-100,
+    html[data-theme="sepia"] .bg-slate-100\/80 {
+      background-color: #efe5cf !important;
+      border-color: #d8caa9 !important;
+    }
+    html[data-theme="sepia"] .text-slate-900,
+    html[data-theme="sepia"] .text-slate-800 {
+      color: #3a2b1c !important;
+    }
+    html[data-theme="sepia"] .text-slate-700,
+    html[data-theme="sepia"] .text-slate-600 {
+      color: #5b4632 !important;
+    }
+    html[data-theme="sepia"] .text-slate-500,
+    html[data-theme="sepia"] .text-slate-400 {
+      color: #7c6750 !important;
+    }
+    html[data-theme="sepia"] .border-slate-100,
+    html[data-theme="sepia"] .border-slate-200,
+    html[data-theme="sepia"] .border-slate-200\/80,
+    html[data-theme="sepia"] .border-slate-200\/90,
+    html[data-theme="sepia"] .border-slate-300 {
+      border-color: #dfd3bc !important;
+    }
+    html[data-theme="sepia"] input:not([type="checkbox"]):not([type="radio"]),
+    html[data-theme="sepia"] select,
+    html[data-theme="sepia"] textarea {
+      background-color: #fdfaf2 !important;
+      color: #3a2b1c !important;
+      border-color: #cbbba0 !important;
+    }
+    html[data-theme="sepia"] .rich-content code:not(pre code) {
+      background-color: #ede2c9;
+      color: #9f1239;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -128,10 +325,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 gap-3">
         <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
+          <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/90 shadow-xs p-1 flex items-center justify-center shrink-0">
+            <div class="w-full h-full rounded-full bg-gradient-to-br from-emerald-500 to-emerald-600 text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
           </div>
           <div>
             <span class="font-bold text-lg tracking-tight text-slate-900">ExamVault</span>
@@ -139,41 +338,126 @@
           </div>
         </button>
 
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
-          <button data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Home</button>
-          <button data-nav="bank" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Question Bank</button>
-          <button data-nav="practice" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Practice Mode</button>
-          <button data-nav="exam" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Exam Mode</button>
-          <button data-nav="history" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">History</button>
-          <button data-nav="about" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">About &amp; Guide</button>
-        </nav>
+        <div class="flex items-center gap-2">
+          <!-- Desktop Nav -->
+          <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+            <button data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Home</button>
+            <button data-nav="bank" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Question Bank</button>
+            <button data-nav="practice" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Practice Mode</button>
+            <button data-nav="exam" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Exam Mode</button>
+            <button data-nav="history" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">History</button>
+          </nav>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Mobile Nav Drawer -->
-      <div id="mobile-nav" class="hidden md:hidden pb-3 pt-1 border-t border-slate-100 flex flex-col gap-1">
-        <button data-nav="home" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Home</button>
-        <button data-nav="bank" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Question Bank</button>
-        <button data-nav="practice" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Practice Mode</button>
-        <button data-nav="exam" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium">Exam Mode</button>
-        <button data-nav="history" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium">History</button>
-        <button data-nav="about" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium">About &amp; Guide</button>
+          <!-- Top-Right Settings Gear Menu -->
+          <div id="settings-wrap" class="relative">
+            <button type="button" id="settings-menu-btn" class="w-9 h-9 rounded-xl bg-slate-100/80 hover:bg-slate-200/80 text-slate-700 flex items-center justify-center border border-slate-200/80" aria-label="Settings" title="Settings">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+            <div id="settings-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl rounded-2xl p-2 z-40 fade-in">
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Question Bank</div>
+              <button type="button" id="set-bulk-manage" class="w-full px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+                <svg class="w-4 h-4 text-violet-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                <span>Bulk Edit &amp; Delete</span>
+              </button>
+              <button type="button" id="set-backup-q" class="w-full px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                <span>Encrypted Backup</span>
+              </button>
+              <button type="button" id="set-restore-q" class="w-full px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                <span>Restore Questions</span>
+              </button>
+              <div class="my-1.5 border-t border-slate-100"></div>
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Exam History</div>
+              <button type="button" id="set-backup-e" class="w-full px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+                <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                <span>Backup Exams</span>
+              </button>
+              <button type="button" id="set-restore-e" class="w-full px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                <span>Restore Exams</span>
+              </button>
+              <div class="my-1.5 border-t border-slate-100"></div>
+              <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Theme</div>
+              <div class="grid grid-cols-2 gap-1.5 px-2 pb-1.5">
+                <button type="button" data-theme-choice="light" class="theme-choice-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 text-left flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-white border border-slate-300 shrink-0"></span>
+                  <span>Light</span>
+                </button>
+                <button type="button" data-theme-choice="dark" class="theme-choice-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 text-left flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-slate-900 border border-slate-700 shrink-0"></span>
+                  <span>Dark</span>
+                </button>
+                <button type="button" data-theme-choice="sepia" class="theme-choice-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 text-left flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-amber-100 border border-amber-400 shrink-0"></span>
+                  <span>Sepia</span>
+                </button>
+                <button type="button" data-theme-choice="greyscale" class="theme-choice-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 text-left flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-full bg-slate-400 border border-slate-500 shrink-0"></span>
+                  <span>Greyscale</span>
+                </button>
+              </div>
+              <div class="my-1.5 border-t border-slate-100"></div>
+              <button type="button" id="set-about" class="w-full px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+                <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>About &amp; User Guide</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6"></main>
+  <main id="app-main" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-6"></main>
+
+  <!-- Floating Mobile Bottom Navigation -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-3 left-3 right-3 z-30 bg-white/85 backdrop-blur-md border border-slate-200/80 shadow-[0_8px_30px_rgba(15,23,42,0.12)] rounded-2xl px-1.5 py-1.5 grid grid-cols-5 gap-0.5" aria-label="Mobile Navigation">
+    <button data-nav="home" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+      <span>Home</span>
+    </button>
+    <button data-nav="bank" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+      <span>Bank</span>
+    </button>
+    <button data-nav="practice" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <span>Practice</span>
+    </button>
+    <button data-nav="exam" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+      <span>Exam</span>
+    </button>
+    <button data-nav="history" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <!-- Floating Bottom-Right Add Button (hidden on Practice & Exam pages) -->
+  <div id="fab-container" class="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-30 flex flex-col items-end gap-2.5">
+    <div id="fab-menu" class="hidden flex-col gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xl rounded-2xl p-2 min-w-[170px] fade-in">
+      <button type="button" id="fab-add-question" class="w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+        <svg class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+        <span>Add Question</span>
+      </button>
+      <button type="button" id="fab-bulk-import" class="w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-indigo-50 hover:text-indigo-700 flex items-center gap-2.5 text-left">
+        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+        <span>Bulk Import</span>
+      </button>
+    </div>
+    <button type="button" id="fab-toggle-btn" class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-[0_8px_24px_rgba(79,70,229,0.35)] flex items-center justify-center" aria-label="Add Question or Bulk Import">
+      <svg id="fab-plus-icon" class="w-7 h-7 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+    </button>
+  </div>
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed bottom-24 left-4 right-4 md:left-auto md:right-6 md:bottom-6 z-50 flex flex-col gap-2 max-w-sm md:w-full mx-auto md:mx-0 pointer-events-none"></div>
 
   <!-- Modal Backdrop & Container -->
   <div id="modal-root" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto">
@@ -337,6 +621,10 @@
       bankGroupBySubject: true,
       collapsedSubjects: new Set(),
       expandedTopics: new Set(),
+      bulkFilterSource: 'ALL',
+      bulkFilterSubject: 'ALL',
+      bulkFilterTopic: 'ALL',
+      bulkSearch: '',
       selectedQuestionIds: new Set(),
 
       // Practice Mode state
@@ -873,17 +1161,31 @@
 
     function getFilteredBankQuestions() {
       const search = state.bankSearch.trim().toLowerCase();
+      const numMap = search ? getSubjectQuestionNumberMap() : null;
       return state.questions.filter((q) => {
         const qSources = getQuestionSources(q);
         if (state.bankFilterSource !== 'ALL' && !qSources.includes(state.bankFilterSource)) return false;
         if (state.bankFilterSubject !== 'ALL' && q.subject !== state.bankFilterSubject) return false;
         if (state.bankFilterTopic !== 'ALL' && q.topic !== state.bankFilterTopic) return false;
         if (search) {
-          const hay = `${qSources.join(' ')} ${q.subject} ${q.topic} ${q.questionText} ${q.options.join(' ')} ${q.explanation || ''}`.toLowerCase();
+          const hay = `${numMap[q.id] || ''} ${qSources.join(' ')} ${q.subject} ${q.topic} ${q.questionText} ${q.options.join(' ')} ${q.explanation || ''}`.toLowerCase();
           if (!hay.includes(search)) return false;
         }
         return true;
       });
+    }
+
+    function getSubjectQuestionNumberMap(questions = state.questions) {
+      const counters = {};
+      const map = {};
+      // Order chronologically (oldest first) so existing Q.1, Q.2 stay stable when new questions are added
+      const ordered = [...questions].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+      ordered.forEach((q) => {
+        const subj = (q.subject || 'General').trim();
+        counters[subj] = (counters[subj] || 0) + 1;
+        map[q.id] = 'Q.' + counters[subj];
+      });
+      return map;
     }
 
     function optionLetter(idx) {
@@ -1400,7 +1702,7 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
 
       openModal(`
         <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-          <h3 class="text-lg font-bold text-slate-900">Bulk Import Questions &amp; Guide</h3>
+          <h3 class="text-lg font-bold text-slate-900">Bulk Import Questions</h3>
           <button id="bi-close" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
         </div>
 
@@ -1413,21 +1715,12 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
         <div class="p-6 overflow-y-auto space-y-5 flex-1">
           <!-- CSV TAB -->
           <div id="bi-panel-simple" class="space-y-4">
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <h4 class="font-bold text-emerald-900">CSV Bulk Import Format Guide</h4>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="bi-load-simple-sample" class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">Load Sample CSV</button>
-                  <button type="button" id="bi-download-csv-sample" class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">Download Sample CSV</button>
-                </div>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-emerald-900 flex items-center justify-between flex-wrap gap-2">
+              <span>See <strong>About</strong> page in <strong>Settings</strong> for guide.</span>
+              <div class="flex items-center gap-2">
+                <button type="button" id="bi-load-simple-sample" class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">Load Sample CSV</button>
+                <button type="button" id="bi-download-csv-sample" class="px-3 py-1 rounded-lg bg-white border border-emerald-200 text-xs font-semibold text-emerald-700 hover:bg-emerald-50">Download Sample CSV</button>
               </div>
-              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                <li>Prepare your questions in Excel, Google Sheets, or any text editor and export/paste as <strong>CSV</strong>.</li>
-                <li><strong>Required columns:</strong> <code>question</code>, <code>optionA</code>, <code>optionB</code>, and <code>answer</code> (<code>A</code>–<code>E</code>).</li>
-                <li><strong>Optional columns:</strong> <code>subject</code>, <code>topic</code>, <code>examSource</code> (or <code>source</code>/<code>exam</code> — blank rows go to <em>Uncategorized</em>), <code>optionC</code>, <code>optionD</code>, <code>optionE</code>, and <code>explanation</code>.</li>
-                <li>Wrap any text containing commas or line breaks in double quotes <code>"..."</code>. Supports LaTeX math (<code>$...$</code>) and Markdown/code directly.</li>
-              </ul>
-              <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto font-mono">${escapeHtml(sampleCsvText)}</pre>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1460,18 +1753,9 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
 
           <!-- JSON TAB (EXISTING) -->
           <div id="bi-panel-json" class="hidden space-y-4">
-            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
-              <div class="flex items-center justify-between flex-wrap gap-2">
-                <h4 class="font-bold text-indigo-900">Bulk Import Format Guide (JSON)</h4>
-                <button type="button" id="bi-download-sample" class="px-3 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">Download Sample JSON</button>
-              </div>
-              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-                <li>Provide a JSON array <code>[...]</code> of question objects.</li>
-                <li><strong>Required fields:</strong> <code>subject</code> (string), <code>topic</code> (string), <code>questionText</code> (string), <code>options</code> (array of 2 to 5 strings), and <code>correctIndex</code> (0-based index, e.g., <code>0</code> = Option A, <code>1</code> = Option B).</li>
-                <li><strong>Optional fields:</strong> <code>examSource</code> (string, defaults to <em>Uncategorized</em> if omitted), <code>explanation</code> (string), and <code>imageData</code> (base64 Data URL).</li>
-                <li><strong>Math &amp; Code:</strong> Wrap inline math in <code>$...$</code>, display math in <code>$$...$$</code>, and code blocks in triple backticks (remember to escape backslashes <code>\\\\</code> inside JSON strings!).</li>
-              </ul>
-              <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto font-mono">${escapeHtml(JSON.stringify(sampleJson, null, 2))}</pre>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-indigo-900 flex items-center justify-between flex-wrap gap-2">
+              <span>See <strong>About</strong> page in <strong>Settings</strong> for guide.</span>
+              <button type="button" id="bi-download-sample" class="px-3 py-1 rounded-lg bg-white border border-indigo-200 text-xs font-semibold text-indigo-700 hover:bg-indigo-50">Download Sample JSON</button>
             </div>
 
             <div class="space-y-3">
@@ -1657,7 +1941,7 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
       const subjects = getUniqueSubjects();
       const topics = getUniqueTopics(state.bankFilterSubject);
       const filtered = getFilteredBankQuestions();
-      const selectedCount = state.selectedQuestionIds.size;
+      const qNumMap = getSubjectQuestionNumberMap();
 
       // Group filtered questions either by Exam/Source -> Subject/Topic or Subject -> Topic
       const grouped = {};
@@ -1685,26 +1969,10 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
 
       main.innerHTML = `
         <div class="space-y-6 fade-in">
-          <!-- Header & Primary Actions -->
-          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div>
-              <h1 class="text-2xl font-bold text-slate-900">Question Bank</h1>
-              <p class="text-sm text-slate-500 mt-0.5">${state.questions.length} total questions across ${subjects.length} subject(s)</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="qb-add-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs inline-flex items-center gap-1.5">
-                <span>+</span> Add Question
-              </button>
-              <button id="qb-bulk-import-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">
-                Bulk Import &amp; Guide
-              </button>
-              <button id="qb-backup-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">
-                Encrypted Backup
-              </button>
-              <button id="qb-restore-btn" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">
-                Restore
-              </button>
-            </div>
+          <!-- Header -->
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Question Bank</h1>
+            <p class="text-sm text-slate-500 mt-0.5">${state.questions.length} total questions across ${subjects.length} subject(s)</p>
           </div>
 
           <!-- Filter & Bulk Action Toolbar -->
@@ -1745,23 +2013,12 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
             </div>
 
             <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
-                  <input id="qb-select-all" type="checkbox" ${filtered.length > 0 && filtered.every((q) => state.selectedQuestionIds.has(q.id)) ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600" />
-                  <span>Select all shown (${filtered.length})</span>
-                </label>
-                ${selectedCount > 0 ? `
-                  <button id="qb-bulk-delete-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">
-                    Bulk Delete (${selectedCount})
-                  </button>
-                ` : ''}
-              </div>
+              <span class="text-xs text-slate-500">Showing ${filtered.length} of ${state.questions.length} questions</span>
               <div class="flex items-center gap-2 flex-wrap">
                 ${filtered.length > 0 ? `
                   <button id="qb-expand-all" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-50">Expand All</button>
                   <button id="qb-collapse-all" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200 text-slate-600 hover:bg-slate-50">Wrap All</button>
                 ` : ''}
-                <span class="text-xs text-slate-500">Showing ${filtered.length} of ${state.questions.length} questions</span>
               </div>
             </div>
           </div>
@@ -1805,7 +2062,7 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
                       </button>
                       ${isTopCollapsed ? '' : `
                         <div class="grid grid-cols-1 gap-3.5 fade-in">
-                          ${grouped[subj][top].map((q) => renderQuestionCard(q)).join('')}
+                          ${grouped[subj][top].map((q) => renderQuestionCard(q, qNumMap[q.id])).join('')}
                         </div>
                       `}
                     </div>
@@ -1820,11 +2077,7 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
       `;
 
       // Bind listeners
-      document.getElementById('qb-add-btn').addEventListener('click', () => openQuestionEditorModal());
       document.getElementById('qb-empty-add')?.addEventListener('click', () => openQuestionEditorModal());
-      document.getElementById('qb-bulk-import-btn').addEventListener('click', openBulkImportModal);
-      document.getElementById('qb-backup-btn').addEventListener('click', () => openEncryptedBackupModal('questions'));
-      document.getElementById('qb-restore-btn').addEventListener('click', () => openEncryptedRestoreModal('questions'));
 
       document.getElementById('qb-filter-source').addEventListener('change', (e) => {
         state.bankFilterSource = e.target.value;
@@ -1890,41 +2143,6 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
         });
       });
 
-      document.getElementById('qb-select-all').addEventListener('change', (e) => {
-        if (e.target.checked) {
-          filtered.forEach((q) => state.selectedQuestionIds.add(q.id));
-        } else {
-          filtered.forEach((q) => state.selectedQuestionIds.delete(q.id));
-        }
-        renderApp();
-      });
-
-      document.getElementById('qb-bulk-delete-btn')?.addEventListener('click', () => {
-        const count = state.selectedQuestionIds.size;
-        openConfirmModal({
-          title: 'Bulk Delete Questions',
-          message: `Are you sure you want to permanently delete ${count} selected question(s)?`,
-          confirmLabel: `Delete ${count} Question(s)`,
-          danger: true,
-          onConfirm: () => {
-            state.questions = state.questions.filter((q) => !state.selectedQuestionIds.has(q.id));
-            state.selectedQuestionIds.clear();
-            safeSave(STORAGE_KEYS.QUESTIONS, state.questions);
-            showToast(`Deleted ${count} question(s).`, 'success');
-            renderApp();
-          }
-        });
-      });
-
-      main.querySelectorAll('.qb-check-item').forEach((chk) => {
-        chk.addEventListener('change', (e) => {
-          const id = e.target.dataset.id;
-          if (e.target.checked) state.selectedQuestionIds.add(id);
-          else state.selectedQuestionIds.delete(id);
-          renderApp();
-        });
-      });
-
       main.querySelectorAll('.qb-edit-btn').forEach((btn) => {
         btn.addEventListener('click', () => openQuestionEditorModal(btn.dataset.id));
       });
@@ -1951,19 +2169,17 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
       enhanceRenderedContent(main);
     }
 
-    function renderQuestionCard(q) {
-      const checked = state.selectedQuestionIds.has(q.id);
+    function renderQuestionCard(q, qNumLabel = '') {
       return `
-        <div class="bg-white rounded-2xl border ${checked ? 'border-indigo-400 ring-2 ring-indigo-100' : 'border-slate-200'} p-4 sm:p-5 shadow-2xs transition-all">
-          <!-- Compact Top Action Bar (keeps full width for question content below) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs">
+          <!-- Clean Top Bar -->
           <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-100">
-            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-500 cursor-pointer select-none shrink-0">
-              <input type="checkbox" data-id="${escapeHtml(q.id)}" ${checked ? 'checked' : ''} class="qb-check-item w-4 h-4 rounded text-indigo-600 cursor-pointer" />
-              <span>Select</span>
-            </label>
+            <div class="flex items-center gap-2">
+              ${qNumLabel ? `<span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold text-xs tabular-nums">${escapeHtml(qNumLabel)}</span>` : ''}
+            </div>
             <div class="flex items-center gap-1.5">
-              <button data-id="${escapeHtml(q.id)}" class="qb-edit-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-indigo-600 bg-indigo-50/60 hover:bg-indigo-100">Edit</button>
-              <button data-id="${escapeHtml(q.id)}" class="qb-del-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50/60 hover:bg-rose-100">Delete</button>
+              <button data-id="${escapeHtml(q.id)}" class="qb-edit-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-indigo-600 hover:bg-indigo-50">Edit</button>
+              <button data-id="${escapeHtml(q.id)}" class="qb-del-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50">Delete</button>
             </div>
           </div>
 
@@ -2195,6 +2411,7 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
 
       // Active Practice Question View
       const q = p.queue[p.currentIndex];
+      const qNumMap = getSubjectQuestionNumberMap();
       const userChoice = p.answers[q.id];
       const isChecked = !!p.checked[q.id];
       const progressPct = Math.round(((p.currentIndex + 1) / p.queue.length) * 100);
@@ -2202,7 +2419,7 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
       main.innerHTML = `
         <div class="max-w-3xl mx-auto space-y-5 fade-in">
           <div class="flex items-center justify-between gap-3">
-            <button id="pr-exit" class="text-sm font-medium text-slate-600 hover:text-slate-900">&larr; Back to Practice Setup</button>
+            <button id="pr-exit" class="text-sm font-medium text-slate-600 hover:text-slate-900">&lt; Back to Practice Setup</button>
             <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Question ${p.currentIndex + 1} of ${p.queue.length}</span>
           </div>
 
@@ -2213,7 +2430,10 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
 
           <!-- Question Card -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-5">
-            <div class="text-base text-slate-900 font-medium">${renderRichText(q.questionText)}</div>
+            <div class="flex items-start gap-2.5 text-base text-slate-900 font-medium">
+              ${qNumMap[q.id] ? `<span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold text-xs tabular-nums shrink-0 mt-1">${escapeHtml(qNumMap[q.id])}</span>` : ''}
+              <div class="flex-1 min-w-0">${renderRichText(q.questionText)}</div>
+            </div>
 
             ${q.imageData ? `
               <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl inline-block">
@@ -2267,11 +2487,6 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
                   <button id="pr-finish" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">Finish Practice</button>
                 `}
               </div>
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
-              <span class="px-2.5 py-0.5 rounded-md bg-slate-100 font-semibold text-slate-700">${escapeHtml(q.subject)}</span>
-              <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 font-medium text-indigo-700">${escapeHtml(q.topic)}</span>
-              ${getQuestionSources(q).map((srcName) => `<span class="px-2.5 py-0.5 rounded-md font-medium ${srcName === 'Uncategorized' ? 'bg-slate-100 text-slate-500' : 'bg-violet-50 text-violet-700'}">${escapeHtml(srcName)}</span>`).join('')}
             </div>
           </div>
         </div>
@@ -2538,7 +2753,6 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
                 <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
                     <span class="font-bold text-sm text-slate-900">Question ${idx + 1} of ${ex.questions.length}</span>
-                    <span class="text-xs px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-medium">${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
                   </div>
                   <div class="text-xs font-medium text-slate-600">
                     <span class="text-emerald-700">+${ex.config.positiveMarks}</span> / <span class="text-rose-600">-${ex.config.negativeMarks}</span>
@@ -2857,14 +3071,6 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
                   <span>Wrap All</span>
                 </button>
               ` : ''}
-              <button id="hist-backup-btn" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 shrink-0 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                <span>Backup Exams</span>
-              </button>
-              <button id="hist-restore-btn" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1.5">
-                <svg class="w-4 h-4 shrink-0 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-                <span>Restore Exams</span>
-              </button>
             </div>
           </div>
 
@@ -2895,46 +3101,34 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
                     </button>
 
                     ${isCollapsed ? '' : `
-                      <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                          <thead>
-                            <tr class="bg-white border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                              <th class="px-5 py-3 align-middle w-24">Time</th>
-                              <th class="px-5 py-3 align-middle">Exam Name</th>
-                              <th class="px-5 py-3 align-middle text-center w-28">Score</th>
-                              <th class="px-5 py-3 align-middle text-center w-20">Right</th>
-                              <th class="px-5 py-3 align-middle text-center w-20">Wrong</th>
-                              <th class="px-5 py-3 align-middle text-right w-44">Actions</th>
-                            </tr>
-                          </thead>
-                          <tbody class="divide-y divide-slate-100 text-sm">
-                            ${group.items.map((h) => `
-                              <tr class="hover:bg-slate-50/70">
-                                <td class="px-5 py-3.5 align-middle text-slate-500 whitespace-nowrap tabular-nums">${new Date(h.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</td>
-                                <td class="px-5 py-3.5 align-middle font-semibold text-slate-900">${escapeHtml(h.examName)}</td>
-                                <td class="px-5 py-3.5 align-middle text-center font-bold text-indigo-600 whitespace-nowrap tabular-nums">${h.score} / ${h.maxScore}</td>
-                                <td class="px-5 py-3.5 align-middle text-center">
-                                  <span class="inline-flex items-center justify-center min-w-[2rem] px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold text-xs tabular-nums">${h.correctCount}</span>
-                                </td>
-                                <td class="px-5 py-3.5 align-middle text-center">
-                                  <span class="inline-flex items-center justify-center min-w-[2rem] px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 font-semibold text-xs tabular-nums">${h.wrongCount}</span>
-                                </td>
-                                <td class="px-5 py-3.5 align-middle text-right whitespace-nowrap">
-                                  <div class="inline-flex items-center justify-end gap-2">
-                                    <button data-view="${escapeHtml(h.id)}" class="hist-view-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 bg-indigo-50/70 hover:bg-indigo-100 inline-flex items-center gap-1">
-                                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                                      <span>Review</span>
-                                    </button>
-                                    <button data-del="${escapeHtml(h.id)}" class="hist-del-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 bg-rose-50/70 hover:bg-rose-100 inline-flex items-center gap-1">
-                                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-                                      <span>Delete</span>
-                                    </button>
-                                  </div>
-                                </td>
-                              </tr>
-                            `).join('')}
-                          </tbody>
-                        </table>
+                      <div class="divide-y divide-slate-100">
+                        ${group.items.map((h) => `
+                          <div class="px-5 py-4 space-y-2.5 hover:bg-slate-50/60">
+                            <!-- Row 1: Test Name + Time on right end -->
+                            <div class="flex items-center justify-between gap-4">
+                              <div class="font-semibold text-sm sm:text-base text-slate-900 truncate">${escapeHtml(h.examName)}</div>
+                              <div class="text-xs font-medium text-slate-400 whitespace-nowrap tabular-nums shrink-0">${new Date(h.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+                            </div>
+
+                            <!-- Row 2: Score, Right, Wrong, Review button & Red Bin icon -->
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                              <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
+                                <span class="font-bold text-indigo-600 tabular-nums">Score: ${h.score} / ${h.maxScore}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold tabular-nums">Right: ${h.correctCount}</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold tabular-nums">Wrong: ${h.wrongCount}</span>
+                              </div>
+                              <div class="flex items-center gap-2.5 shrink-0">
+                                <button data-view="${escapeHtml(h.id)}" class="hist-view-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 bg-indigo-50/80 hover:bg-indigo-100 inline-flex items-center gap-1.5">
+                                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                                  <span>Review</span>
+                                </button>
+                                <button data-del="${escapeHtml(h.id)}" class="hist-del-btn w-8 h-8 rounded-lg text-rose-600 bg-rose-50/80 hover:bg-rose-100 inline-flex items-center justify-center" aria-label="Delete" title="Delete">
+                                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        `).join('')}
                       </div>
                     `}
                   </section>
@@ -2944,9 +3138,6 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
           `}
         </div>
       `;
-
-      document.getElementById('hist-backup-btn').addEventListener('click', () => openEncryptedBackupModal('exams'));
-      document.getElementById('hist-restore-btn').addEventListener('click', () => openEncryptedRestoreModal('exams'));
 
       document.getElementById('hist-expand-all')?.addEventListener('click', () => {
         state.collapsedHistoryDates.clear();
@@ -2992,6 +3183,239 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
           });
         });
       });
+    }
+
+    // =========================================================================
+    // PAGE 4B: BULK EDIT & DELETE (FROM SETTINGS)
+    // =========================================================================
+    function renderBulkManagePage(main) {
+      const sources = getUniqueSources();
+      const subjects = getUniqueSubjects();
+      const topics = getUniqueTopics(state.bulkFilterSubject);
+      const qNumMap = getSubjectQuestionNumberMap();
+      const search = state.bulkSearch.trim().toLowerCase();
+
+      const filtered = state.questions.filter((q) => {
+        const qSources = getQuestionSources(q);
+        if (state.bulkFilterSource !== 'ALL' && !qSources.includes(state.bulkFilterSource)) return false;
+        if (state.bulkFilterSubject !== 'ALL' && q.subject !== state.bulkFilterSubject) return false;
+        if (state.bulkFilterTopic !== 'ALL' && q.topic !== state.bulkFilterTopic) return false;
+        if (search) {
+          const hay = `${qNumMap[q.id] || ''} ${qSources.join(' ')} ${q.subject} ${q.topic} ${q.questionText} ${q.options.join(' ')}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const selectedCount = state.selectedQuestionIds.size;
+
+      main.innerHTML = `
+        <div class="max-w-5xl mx-auto space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold text-slate-900">Bulk Edit &amp; Delete</h1>
+              <p class="text-sm text-slate-500 mt-0.5">Select questions to update their Subject, Topic, or Exam / Source in bulk, or delete multiple questions at once.</p>
+            </div>
+            <button type="button" id="bm-back-bank" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">
+              &lt; Question Bank
+            </button>
+          </div>
+
+          <!-- Bulk Edit Controls -->
+          <div class="bg-white rounded-2xl border border-indigo-200/80 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h2 class="font-bold text-sm text-slate-900">Bulk Actions <span class="text-indigo-600">(${selectedCount} selected)</span></h2>
+              ${selectedCount > 0 ? `<button type="button" id="bm-clear-sel" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Clear Selection</button>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">New Subject <span class="font-normal text-slate-400">(blank = keep)</span></label>
+                <input id="bm-new-subject" list="bm-subj-list" placeholder="e.g., Physics" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+                <datalist id="bm-subj-list">
+                  ${subjects.map((s) => `<option value="${escapeHtml(s)}"></option>`).join('')}
+                </datalist>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">New Topic <span class="font-normal text-slate-400">(blank = keep)</span></label>
+                <input id="bm-new-topic" placeholder="e.g., Optics" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">New Exam / Source <span class="font-normal text-slate-400">(comma-separated)</span></label>
+                <input id="bm-new-source" list="bm-src-list" placeholder="e.g., GATE 2024, JEE Main" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+                <datalist id="bm-src-list">
+                  ${sources.filter((s) => s !== 'Uncategorized').map((s) => `<option value="${escapeHtml(s)}"></option>`).join('')}
+                </datalist>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer">
+                <input id="bm-clear-source" type="checkbox" class="w-4 h-4 rounded text-indigo-600" />
+                <span>Clear Exam / Source (set to Uncategorized)</span>
+              </label>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="bm-apply-edit" ${selectedCount === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">
+                  Apply Bulk Edit (${selectedCount})
+                </button>
+                <button type="button" id="bm-bulk-delete" ${selectedCount === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white">
+                  Bulk Delete (${selectedCount})
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Exam / Source</label>
+                <select id="bm-filter-source" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white outline-none">
+                  <option value="ALL">All Sources</option>
+                  ${sources.map((s) => `<option value="${escapeHtml(s)}" ${state.bulkFilterSource === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Subject</label>
+                <select id="bm-filter-subject" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white outline-none">
+                  <option value="ALL">All Subjects</option>
+                  ${subjects.map((s) => `<option value="${escapeHtml(s)}" ${state.bulkFilterSubject === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Topic</label>
+                <select id="bm-filter-topic" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white outline-none">
+                  <option value="ALL">All Topics</option>
+                  ${topics.map((t) => `<option value="${escapeHtml(t)}" ${state.bulkFilterTopic === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Search</label>
+                <input id="bm-search" type="text" value="${escapeHtml(state.bulkSearch)}" placeholder="Keyword, Q.1, source..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none" />
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                <input id="bm-select-all" type="checkbox" ${filtered.length > 0 && filtered.every((q) => state.selectedQuestionIds.has(q.id)) ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600" />
+                <span>Select all shown (${filtered.length})</span>
+              </label>
+              <span class="text-xs text-slate-500">Showing ${filtered.length} of ${state.questions.length}</span>
+            </div>
+          </div>
+
+          <!-- Compact Question Selection List -->
+          ${filtered.length === 0 ? `
+            <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+              No questions match your filters.
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${filtered.map((q) => {
+                const checked = state.selectedQuestionIds.has(q.id);
+                return `
+                  <label class="block bg-white rounded-2xl border ${checked ? 'border-indigo-400 ring-2 ring-indigo-100' : 'border-slate-200'} p-4 shadow-2xs cursor-pointer">
+                    <div class="flex items-start gap-3">
+                      <input type="checkbox" data-bm-id="${escapeHtml(q.id)}" ${checked ? 'checked' : ''} class="bm-check mt-1 w-4 h-4 rounded text-indigo-600 shrink-0" />
+                      <div class="flex-1 min-w-0 space-y-2">
+                        <div class="text-sm text-slate-900 font-medium line-clamp-2">${renderRichText(q.questionText)}</div>
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                          <span class="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 font-bold tabular-nums">${escapeHtml(qNumMap[q.id] || '')}</span>
+                          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">${escapeHtml(q.subject)}</span>
+                          <span class="px-2 py-0.5 rounded-md bg-indigo-50/70 text-indigo-700 font-medium">${escapeHtml(q.topic)}</span>
+                          ${getQuestionSources(q).map((s) => `<span class="px-2 py-0.5 rounded-md ${s === 'Uncategorized' ? 'bg-slate-100 text-slate-500' : 'bg-violet-50 text-violet-700'} font-medium">${escapeHtml(s)}</span>`).join('')}
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('bm-back-bank').addEventListener('click', () => navigateTo('bank'));
+      document.getElementById('bm-clear-sel')?.addEventListener('click', () => {
+        state.selectedQuestionIds.clear();
+        renderApp();
+      });
+
+      document.getElementById('bm-filter-source').addEventListener('change', (e) => { state.bulkFilterSource = e.target.value; renderApp(); });
+      document.getElementById('bm-filter-subject').addEventListener('change', (e) => { state.bulkFilterSubject = e.target.value; state.bulkFilterTopic = 'ALL'; renderApp(); });
+      document.getElementById('bm-filter-topic').addEventListener('change', (e) => { state.bulkFilterTopic = e.target.value; renderApp(); });
+      document.getElementById('bm-search').addEventListener('input', (e) => {
+        state.bulkSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        renderApp();
+        const inp = document.getElementById('bm-search');
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      });
+
+      document.getElementById('bm-select-all').addEventListener('change', (e) => {
+        if (e.target.checked) filtered.forEach((q) => state.selectedQuestionIds.add(q.id));
+        else filtered.forEach((q) => state.selectedQuestionIds.delete(q.id));
+        renderApp();
+      });
+
+      main.querySelectorAll('.bm-check').forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const id = e.target.dataset.bmId;
+          if (e.target.checked) state.selectedQuestionIds.add(id);
+          else state.selectedQuestionIds.delete(id);
+          renderApp();
+        });
+      });
+
+      document.getElementById('bm-apply-edit').addEventListener('click', () => {
+        const newSubj = document.getElementById('bm-new-subject').value.trim();
+        const newTop = document.getElementById('bm-new-topic').value.trim();
+        const newSrcRaw = document.getElementById('bm-new-source').value;
+        const clearSrc = document.getElementById('bm-clear-source').checked;
+
+        if (!newSubj && !newTop && !newSrcRaw.trim() && !clearSrc) {
+          showToast('Enter a new Subject, Topic, or Exam / Source to apply.', 'warning');
+          return;
+        }
+
+        const newSources = clearSrc ? [] : parseSourceList(newSrcRaw);
+        const now = Date.now();
+        let updatedCount = 0;
+
+        state.questions.forEach((q) => {
+          if (!state.selectedQuestionIds.has(q.id)) return;
+          if (newSubj) q.subject = newSubj;
+          if (newTop) q.topic = newTop;
+          if (clearSrc || newSrcRaw.trim()) {
+            q.examSources = newSources;
+            q.examSource = newSources.join(', ');
+          }
+          q.updatedAt = now;
+          updatedCount++;
+        });
+
+        safeSave(STORAGE_KEYS.QUESTIONS, state.questions);
+        showToast(`Updated ${updatedCount} question(s)!`, 'success');
+        renderApp();
+      });
+
+      document.getElementById('bm-bulk-delete').addEventListener('click', () => {
+        const count = state.selectedQuestionIds.size;
+        openConfirmModal({
+          title: 'Bulk Delete Questions',
+          message: `Are you sure you want to permanently delete ${count} selected question(s)?`,
+          confirmLabel: `Delete ${count} Question(s)`,
+          danger: true,
+          onConfirm: () => {
+            state.questions = state.questions.filter((q) => !state.selectedQuestionIds.has(q.id));
+            state.selectedQuestionIds.clear();
+            safeSave(STORAGE_KEYS.QUESTIONS, state.questions);
+            showToast(`Deleted ${count} question(s).`, 'success');
+            renderApp();
+          }
+        });
+      });
+
+      enhanceRenderedContent(main);
     }
 
     // =========================================================================
@@ -3129,130 +3553,134 @@ Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`
     }
 
     function renderAboutPage(main) {
-      const swSnippet = `const CACHE = 'examvault-offline-v1';
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html'])));
-  self.skipWaiting();
-});
-self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match('./index.html')))
-  );
-});`;
+      const guideCsvExample = `subject,topic,examSource,question,optionA,optionB,optionC,optionD,optionE,answer,explanation
+Physics,Optics,"JEE Main 2024, NEET","What is the speed of light in vacuum ($c$)?","$3 \\times 10^8\\text{ m/s}$","$3 \\times 10^6\\text{ m/s}$","$1.5 \\times 10^8\\text{ m/s}$","","",A,"Light travels at approximately $3 \\times 10^8\\text{ m/s}$ in vacuum."
+Computer Science,Python,,"Which keyword defines a function in Python?","\`func\`","\`def\`","\`function\`","","",B,"In Python, functions are defined using the \`def\` keyword."`;
+
+      const guideJsonExample = `[
+  {
+    "subject": "Physics",
+    "topic": "Kinematics",
+    "examSource": "GATE 2024, JEE Main",
+    "questionText": "A car accelerates from rest at $2\\text{ m/s}^2$ for $5\\text{ s}$. Find $v$.",
+    "options": ["$5\\text{ m/s}$", "$10\\text{ m/s}$", "$15\\text{ m/s}$", "$20\\text{ m/s}$"],
+    "correctIndex": 1,
+    "explanation": "Using $v = u + at = 0 + 2 \\times 5 = 10\\text{ m/s}$."
+  }
+]`;
 
       main.innerHTML = `
         <div class="max-w-4xl mx-auto space-y-6 fade-in">
           <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-7 text-white shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold tracking-wide">Version 2.1 &bull; Auto-Offline Edition</span>
-              <span class="text-xs text-indigo-100">GitHub Pages &amp; Browser Cache Ready</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold tracking-wide">Version 2.4 &bull; Offline &amp; PWA Ready</span>
+              <span class="text-xs text-indigo-100">Android Installable &amp; Browser Cache Ready</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold mt-3">About ExamVault &amp; User Guide</h1>
             <p class="mt-2 text-indigo-100 text-sm sm:text-base max-w-2xl">
-              An all-in-one MCQ Question Bank, Practice Studio, and CBT Mock Test platform with rich text, LaTeX math, syntax-highlighted code, diagram support, AES-256 encrypted backups, and automatic browser offline caching.
+              An all-in-one MCQ Question Bank, Practice Studio, and CBT Mock Test platform with rich text, LaTeX math, syntax-highlighted code, diagram support, 4 reading themes, AES-256 encrypted backups, and automatic offline caching.
             </p>
           </div>
 
-          <!-- Automatic Offline Persistence & GitHub Pages Card -->
-          <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-2xs space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div>
-                <h2 class="font-bold text-base text-slate-900">Automatic Offline Persistence</h2>
-                <p class="text-sm text-slate-600 mt-1">
-                  When you open ExamVault with an internet connection, it automatically caches its styles, math engine, markdown parser, and syntax highlighter in your browser storage—keeping the app working offline until you clear your browsing data.
-                </p>
-              </div>
-            </div>
+          <!-- Automatic Offline Persistence Card -->
+          <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-2xs space-y-3">
+            <h2 class="font-bold text-base text-slate-900">Automatic Offline Persistence</h2>
+            <p class="text-sm text-slate-600">
+              When you open ExamVault with an internet connection, it automatically caches its styles, math engine, markdown parser, and syntax highlighter in your browser storage—keeping the app working offline until you clear your browsing data.
+            </p>
             <div id="about-offline-status-badge" class="text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800">
               ${escapeHtml(offlineCacheStatus)}
             </div>
-            <details class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3.5 border border-slate-200">
-              <summary class="font-semibold text-slate-800 cursor-pointer select-none">Optional: Enable full offline page reloads on GitHub Pages (sw.js)</summary>
-              <div class="mt-2 space-y-2">
-                <p>To allow refreshing your GitHub Pages URL while completely offline, save the snippet below as <code>sw.js</code> in the same repository folder as <code>index.html</code>:</p>
-                <div class="relative">
-                  <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-[11px] overflow-x-auto font-mono">${escapeHtml(swSnippet)}</pre>
-                  <button type="button" id="about-copy-sw" class="mt-2 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100">Copy sw.js Code</button>
-                </div>
-              </div>
-            </details>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
               <h2 class="font-bold text-slate-900">1. Home Dashboard &amp; Navigation</h2>
               <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                <li><strong>Home Overview:</strong> View live question counts, subject/topic coverage, average exam accuracy, <strong>Subjects at a Glance</strong>, <strong>Exams &amp; Sources</strong>, and <strong>Recent Mock Tests</strong>.</li>
-                <li><strong>Quick Launchers:</strong> Jump straight into Practice Mode, CBT Exam Mode, or filter the Question Bank by clicking any subject or source chip.</li>
-                <li><strong>Back Key &amp; Swipe Support:</strong> Browser Back button/key, Backspace, and mobile Back swipe smoothly return you to your previous page, or exit to your browser home page from Home.</li>
+                <li><strong>Home Overview:</strong> Hero quick-launchers, live stats, <strong>Subjects at a Glance</strong>, <strong>Topics at a Glance</strong>, <strong>Exams &amp; Sources</strong>, and <strong>Recent Mock Tests</strong>.</li>
+                <li><strong>Floating Mobile Bar:</strong> Curved-edge frosted bottom navigation (<strong>Home</strong>, <strong>Bank</strong>, <strong>Practice</strong>, <strong>Exam</strong>, <strong>History</strong>) with hidden scrollbars across all pages.</li>
+                <li><strong>Back Key &amp; Swipe Support:</strong> Back key/swipe returns to your previous page, and exits the app/tab once at Home.</li>
               </ul>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-              <h2 class="font-bold text-slate-900">2. Question Bank &amp; Multi-Source</h2>
+              <h2 class="font-bold text-slate-900">2. Settings, Themes &amp; Bulk Manage</h2>
               <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                <li>Add questions with <strong>2 compulsory options (A, B)</strong> and up to <strong>5 total options (A–E)</strong>, multiple comma-separated <strong>Exam / Source</strong> categories (defaults to <em>Uncategorized</em>), <strong>diagram images</strong>, and <strong>Explanations</strong>.</li>
-                <li><strong>Clean Categorization &amp; Display:</strong> Defaults to <strong>Subject &amp; Topic</strong> view with topics wrapped by default (switch to <strong>Exam / Source</strong> anytime), box-free English &amp; Hindi-friendly headers, and bottom-aligned category tags on each card.</li>
-                <li>Filter by Exam/Source, Subject, Topic, or search keywords, and use <strong>Edit</strong>, <strong>Delete</strong>, or <strong>Bulk Delete</strong>.</li>
+                <li><strong>Top-Right Gear Menu:</strong> Access <strong>Bulk Edit &amp; Delete</strong>, <strong>Encrypted Backup</strong>, <strong>Restore Questions/Exams</strong>, <strong>Themes</strong>, and <strong>About &amp; User Guide</strong>.</li>
+                <li><strong>4 Reading Themes:</strong> Switch anytime between <strong>Light</strong>, <strong>Dark</strong>, <strong>Sepia</strong>, and <strong>Greyscale</strong> modes.</li>
+                <li><strong>Bulk Edit &amp; Delete:</strong> Update Subject, Topic, or Exam / Source across multiple selected questions at once, or bulk-delete them.</li>
               </ul>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-              <h2 class="font-bold text-slate-900">3. Rich Text, Math &amp; Code</h2>
+              <h2 class="font-bold text-slate-900">3. Question Bank &amp; Floating (+)</h2>
+              <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
+                <li><strong>Floating + Button:</strong> Bottom-right <strong>+</strong> button (hidden on Practice &amp; Exam pages) opens <strong>Add Question</strong> and <strong>Bulk Import</strong>.</li>
+                <li><strong>Subject-Wise Numbering:</strong> Every question receives a unique per-subject number (<code>Q.1</code>, <code>Q.2</code>, ...) shown on Bank cards and at the start of Practice questions.</li>
+                <li><strong>Clean Display:</strong> Defaults to <strong>Subject &amp; Topic</strong> view with wrapped topics, box-free English &amp; Hindi-friendly headers, and bottom source tags.</li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
+              <h2 class="font-bold text-slate-900">4. Rich Text, Math &amp; Code</h2>
               <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
                 <li><strong>Markdown:</strong> Use <code>**bold**</code>, <code>*italic*</code>, lists, and tables.</li>
                 <li><strong>LaTeX Math:</strong> Wrap inline equations in <code>$x^2$</code> and display equations in <code>$$...$$</code>.</li>
-                <li><strong>Code Blocks:</strong> Use inline <code>\`code\`</code> or fenced blocks <code>\`\`\`python ... \`\`\`</code> with automatic syntax highlighting.</li>
-                <li>Use the built-in <strong>Live Preview</strong> button while authoring questions.</li>
+                <li><strong>Code Blocks:</strong> Use inline <code>\`code\`</code> or fenced blocks <code>\`\`\`python ... \`\`\`</code> with automatic syntax highlighting and <strong>Live Preview</strong>.</li>
               </ul>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-              <h2 class="font-bold text-slate-900">4. Practice Mode</h2>
+              <h2 class="font-bold text-slate-900">5. Practice &amp; CBT Exam Modes</h2>
               <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                <li><strong>Multi-Topic Selection:</strong> Pick a subject and select one, multiple, or all topics for targeted practice.</li>
-                <li><strong>Random Practice Set:</strong> Choose a custom number of randomized questions from your selected subject and topics.</li>
-                <li>Displays each question's Subject, Topic, and <strong>Exam / Source</strong> tags at the bottom of the card.</li>
+                <li><strong>Multi-Topic Selection:</strong> Select one, multiple, or all topics from a subject in both Practice and Exam modes, plus custom random sets.</li>
+                <li><strong>Clean Study Views:</strong> Subject, topic, and source tags are hidden during active Practice and Exam sessions for distraction-free focus.</li>
+                <li><strong>Date-Grouped History:</strong> Exams are grouped by collapsible dates showing test name, time, score, right/wrong counts, Review, and delete icon.</li>
               </ul>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-              <h2 class="font-bold text-slate-900">5. Standard CBT Exam Mode &amp; History</h2>
+              <h2 class="font-bold text-slate-900">6. Encrypted Backups &amp; Android PWA</h2>
               <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                <li>Configure Exam Name, Subject, <strong>multiple Topics</strong>, Question Count, Duration, and Positive/Negative marking with countdown timer and color-coded <strong>Question Palette</strong>.</li>
-                <li><strong>Date-Grouped History:</strong> Completed exams are grouped into collapsible date sections with score, right/wrong counts, full solution review, and delete controls.</li>
+                <li><strong>AES-256-GCM Backups:</strong> Password-encrypted backup &amp; restore for both Questions and Exam History via PBKDF2 + AES-GCM.</li>
+                <li><strong>Installable Android App:</strong> Packaged with PWA manifest, service worker, and boxed green checkmark icons for one-tap Chrome installation.</li>
               </ul>
             </div>
+          </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-              <h2 class="font-bold text-slate-900">6. Bulk Import &amp; Encrypted Backups</h2>
-              <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1">
-                <li><strong>Bulk Import (CSV &amp; JSON):</strong> Import spreadsheets/tables via <strong>CSV Mode</strong> (with downloadable sample CSV &amp; format guide) or structured <strong>JSON Mode</strong>, including multiple comma-separated <code>examSource</code> values.</li>
-                <li><strong>AES-256-GCM Encrypted Backup &amp; Restore:</strong> Separate encrypted backup &amp; restore controls on both <strong>Question Bank</strong> and <strong>Exam History</strong>, powered by PBKDF2 + AES-GCM.</li>
+          <!-- Bulk Import Format Guides (Moved from Bulk Import Modal) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-5">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">7. Bulk Import Format Guide (CSV &amp; JSON)</h2>
+              <p class="text-sm text-slate-500 mt-0.5">Reference guide for importing questions via the floating <strong>+ &rarr; Bulk Import</strong> dialog.</p>
+            </div>
+
+            <!-- CSV Guide -->
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
+              <h3 class="font-bold text-emerald-900">CSV Format Guide (Easy)</h3>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                <li>Prepare your questions in Excel, Google Sheets, or any text editor and export/paste as <strong>CSV</strong>.</li>
+                <li><strong>Required columns:</strong> <code>question</code>, <code>optionA</code>, <code>optionB</code>, and <code>answer</code> (<code>A</code>–<code>E</code>).</li>
+                <li><strong>Optional columns:</strong> <code>subject</code>, <code>topic</code>, <code>examSource</code> (or <code>source</code>/<code>exam</code> — supports multiple comma-separated values; blank rows go to <em>Uncategorized</em>), <code>optionC</code>, <code>optionD</code>, <code>optionE</code>, and <code>explanation</code>.</li>
+                <li>Wrap any text containing commas or line breaks in double quotes <code>"..."</code>. Supports LaTeX math (<code>$...$</code>) and Markdown/code directly.</li>
               </ul>
+              <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto font-mono">${escapeHtml(guideCsvExample)}</pre>
+            </div>
+
+            <!-- JSON Guide -->
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
+              <h3 class="font-bold text-indigo-900">JSON Format Guide (Advanced)</h3>
+              <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                <li>Provide a JSON array <code>[...]</code> of question objects.</li>
+                <li><strong>Required fields:</strong> <code>subject</code> (string), <code>topic</code> (string), <code>questionText</code> (string), <code>options</code> (array of 2 to 5 strings), and <code>correctIndex</code> (0-based index, e.g., <code>0</code> = Option A, <code>1</code> = Option B).</li>
+                <li><strong>Optional fields:</strong> <code>examSource</code> / <code>examSources</code> (comma-separated string or array, defaults to <em>Uncategorized</em>), <code>explanation</code> (string), and <code>imageData</code> (base64 Data URL).</li>
+                <li><strong>Math &amp; Code:</strong> Wrap inline math in <code>$...$</code>, display math in <code>$$...$$</code>, and code blocks in triple backticks (escape backslashes <code>\\</code> inside JSON strings).</li>
+              </ul>
+              <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto font-mono">${escapeHtml(guideJsonExample)}</pre>
             </div>
           </div>
         </div>
       `;
-
-      document.getElementById('about-copy-sw')?.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(swSnippet);
-          showToast('sw.js code copied to clipboard!', 'success');
-        } catch (e) {
-          const ta = document.createElement('textarea');
-          ta.value = swSnippet;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-          showToast('sw.js code copied to clipboard!', 'success');
-        }
-      });
     }
 
     // =========================================================================
@@ -3280,9 +3708,11 @@ self.addEventListener('fetch', (e) => {
 
       const sources = getUniqueSources();
       const subjectCounts = {};
+      const topicCounts = {};
       const sourceCounts = {};
       state.questions.forEach((q) => {
         subjectCounts[q.subject] = (subjectCounts[q.subject] || 0) + 1;
+        topicCounts[q.topic] = (topicCounts[q.topic] || 0) + 1;
         getQuestionSources(q).forEach((srcName) => {
           sourceCounts[srcName] = (sourceCounts[srcName] || 0) + 1;
         });
@@ -3294,11 +3724,6 @@ self.addEventListener('fetch', (e) => {
           <!-- Hero Section -->
           <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-800 text-white p-7 sm:p-10 shadow-lg">
             <div class="relative z-10 max-w-3xl space-y-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-indigo-200">
-                <span>ExamVault MCQ Suite</span>
-                <span>&bull;</span>
-                <span>LaTeX, Code &amp; Diagrams Ready</span>
-              </div>
               <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
                 Master Your Subjects with Structured Practice &amp; CBT Mock Tests
               </h1>
@@ -3311,9 +3736,6 @@ self.addEventListener('fetch', (e) => {
                 </button>
                 <button id="home-cta-exam" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-500 hover:bg-indigo-400 text-white shadow-sm">
                   Launch Mock Test
-                </button>
-                <button id="home-cta-add" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 hover:bg-white/20 border border-white/20 text-white">
-                  + Add Question
                 </button>
               </div>
             </div>
@@ -3343,146 +3765,137 @@ self.addEventListener('fetch', (e) => {
             </div>
           </section>
 
-          <!-- Core Workspace Modules -->
-          <section class="space-y-3">
-            <h2 class="text-lg font-bold text-slate-900">Explore Modules</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <button data-home-go="bank" class="home-go-card text-left bg-white hover:border-indigo-400 rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition-all group">
-                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-                </div>
-                <div class="font-bold text-slate-900">Question Bank</div>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Organize by subject &amp; topic, bulk import JSON, and create AES-256 encrypted backups.</p>
-              </button>
-
-              <button data-home-go="practice" class="home-go-card text-left bg-white hover:border-emerald-400 rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition-all group">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                </div>
-                <div class="font-bold text-slate-900">Practice Mode</div>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Drill topic-wise or build custom random sets with instant answer &amp; explanation reveal.</p>
-              </button>
-
-              <button data-home-go="exam" class="home-go-card text-left bg-white hover:border-purple-400 rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition-all group">
-                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                </div>
-                <div class="font-bold text-slate-900">CBT Exam Mode</div>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Standard online test pattern with countdown timer, palette, and negative marking.</p>
-              </button>
-
-              <button data-home-go="history" class="home-go-card text-left bg-white hover:border-amber-400 rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-md transition-all group">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3 group-hover:bg-amber-600 group-hover:text-white transition-colors">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-                </div>
-                <div class="font-bold text-slate-900">History &amp; Backups</div>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Review past scores, inspect solutions, and backup/restore exam records separately.</p>
-              </button>
-            </div>
-          </section>
-
-          <!-- Subjects, Sources & Recent Exam Activity -->
-          <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Subjects at a Glance -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4 flex flex-col">
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-                  </div>
+          <!-- Subjects, Topics, Sources & Recent Exam Activity -->
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div class="space-y-6">
+              <!-- Subjects at a Glance -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4 flex flex-col">
+                <div class="flex items-center justify-between gap-3">
                   <h2 class="font-bold text-base text-slate-900 leading-none truncate">Subjects at a Glance</h2>
+                  <button id="home-view-all-bank" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1 shrink-0">
+                    <span>View All</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  </button>
                 </div>
-                <button id="home-view-all-bank" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1 shrink-0">
-                  <span>View All</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-                </button>
+                ${subjects.length === 0 ? `
+                  <p class="text-sm text-slate-500">No subjects yet. Add your first question to get started.</p>
+                ` : `
+                  <div class="flex flex-wrap gap-2.5">
+                    ${subjects.map((s) => `
+                      <button data-subj-jump="${escapeHtml(s)}" class="home-subj-chip px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-sm font-medium text-slate-800 flex items-center gap-2">
+                        <span>${escapeHtml(s)}</span>
+                        <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-bold text-indigo-600">${subjectCounts[s] || 0}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                `}
               </div>
-              ${subjects.length === 0 ? `
-                <p class="text-sm text-slate-500">No subjects yet. Add your first question to get started.</p>
-              ` : `
-                <div class="flex flex-wrap gap-2.5">
-                  ${subjects.map((s) => `
-                    <button data-subj-jump="${escapeHtml(s)}" class="home-subj-chip px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-sm font-medium text-slate-800 flex items-center gap-2">
-                      <span>${escapeHtml(s)}</span>
-                      <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-bold text-indigo-600">${subjectCounts[s] || 0}</span>
-                    </button>
-                  `).join('')}
+
+              <!-- Topics at a Glance (below Subjects at a Glance) -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4 flex flex-col">
+                <div class="flex items-center justify-between gap-3">
+                  <h2 class="font-bold text-base text-slate-900 leading-none truncate">Topics at a Glance</h2>
+                  <button id="home-view-all-topics" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1 shrink-0">
+                    <span>View All</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  </button>
                 </div>
-              `}
+                ${topics.length === 0 ? `
+                  <p class="text-sm text-slate-500">No topics yet. Add your first question to get started.</p>
+                ` : `
+                  <div class="flex flex-wrap gap-2.5">
+                    ${topics.map((t) => `
+                      <button data-topic-jump="${escapeHtml(t)}" class="home-topic-chip px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-300 text-sm font-medium text-slate-800 flex items-center gap-2">
+                        <span>${escapeHtml(t)}</span>
+                        <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-bold text-emerald-600">${topicCounts[t] || 0}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
             </div>
 
-            <!-- Exams & Sources at a Glance -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4 flex flex-col">
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
-                  </div>
+            <div class="space-y-6">
+              <!-- Exams & Sources at a Glance -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4 flex flex-col">
+                <div class="flex items-center justify-between gap-3">
                   <h2 class="font-bold text-base text-slate-900 leading-none truncate">Exams &amp; Sources</h2>
+                  <button id="home-view-all-sources" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1 shrink-0">
+                    <span>View All</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  </button>
                 </div>
-                <button id="home-view-all-sources" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1 shrink-0">
-                  <span>View All</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-                </button>
-              </div>
-              ${sources.length === 0 ? `
-                <p class="text-sm text-slate-500">No questions yet. Add questions to see exam sources.</p>
-              ` : `
-                <div class="flex flex-wrap gap-2.5">
-                  ${sources.map((s) => `
-                    <button data-source-jump="${escapeHtml(s)}" class="home-source-chip px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-violet-50 hover:border-violet-300 text-sm font-medium text-slate-800 flex items-center gap-2">
-                      <span>${escapeHtml(s)}</span>
-                      <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-bold text-violet-600">${sourceCounts[s] || 0}</span>
-                    </button>
-                  `).join('')}
-                </div>
-              `}
-            </div>
-
-            <!-- Recent Mock Tests -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4 flex flex-col">
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                ${sources.length === 0 ? `
+                  <p class="text-sm text-slate-500">No questions yet. Add questions to see exam sources.</p>
+                ` : `
+                  <div class="flex flex-wrap gap-2.5">
+                    ${sources.map((s) => `
+                      <button data-source-jump="${escapeHtml(s)}" class="home-source-chip px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-violet-50 hover:border-violet-300 text-sm font-medium text-slate-800 flex items-center gap-2">
+                        <span>${escapeHtml(s)}</span>
+                        <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs font-bold text-violet-600">${sourceCounts[s] || 0}</span>
+                      </button>
+                    `).join('')}
                   </div>
-                  <h2 class="font-bold text-base text-slate-900 leading-none truncate">Recent Mock Tests</h2>
-                </div>
-                <button id="home-view-all-hist" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1 shrink-0">
-                  <span>Full History</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-                </button>
+                `}
               </div>
-              ${recentExams.length === 0 ? `
-                <div class="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center space-y-2">
-                  <p class="text-sm text-slate-600">You haven't taken any mock tests yet.</p>
-                  <button id="home-empty-exam-btn" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Take Your First Exam</button>
+
+              <!-- Recent Mock Tests -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4 flex flex-col">
+                <div class="flex items-center justify-between gap-3">
+                  <h2 class="font-bold text-base text-slate-900 leading-none truncate">Recent Mock Tests</h2>
+                  <button id="home-view-all-hist" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1 shrink-0">
+                    <span>Full History</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                  </button>
                 </div>
-              ` : `
-                <div class="divide-y divide-slate-100">
-                  ${recentExams.map((h) => `
-                    <div class="py-2.5 flex items-center justify-between gap-3">
-                      <div class="min-w-0">
-                        <div class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(h.examName)}</div>
-                        <div class="text-xs text-slate-400">${new Date(h.date).toLocaleDateString()} &bull; ${h.correctCount} Right / ${h.wrongCount} Wrong</div>
+                ${recentExams.length === 0 ? `
+                  <div class="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center space-y-2">
+                    <p class="text-sm text-slate-600">You haven't taken any mock tests yet.</p>
+                    <button id="home-empty-exam-btn" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700">Take Your First Exam</button>
+                  </div>
+                ` : `
+                  <div class="divide-y divide-slate-100">
+                    ${recentExams.map((h) => `
+                      <div class="py-2.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                          <div class="font-semibold text-sm text-slate-900 truncate">${escapeHtml(h.examName)}</div>
+                          <div class="text-xs text-slate-400">${new Date(h.date).toLocaleDateString()} &bull; ${h.correctCount} Right / ${h.wrongCount} Wrong</div>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                          <span class="font-bold text-sm text-indigo-600">${h.score}/${h.maxScore}</span>
+                          <button data-home-rev="${escapeHtml(h.id)}" class="home-rev-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">Review</button>
+                        </div>
                       </div>
-                      <div class="flex items-center gap-2.5 shrink-0">
-                        <span class="font-bold text-sm text-indigo-600">${h.score}/${h.maxScore}</span>
-                        <button data-home-rev="${escapeHtml(h.id)}" class="home-rev-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">Review</button>
-                      </div>
-                    </div>
-                  `).join('')}
-                </div>
-              `}
+                    `).join('')}
+                  </div>
+                `}
+              </div>
             </div>
           </section>
+
+          <!-- Home Page Footer -->
+          <footer class="pt-4 border-t border-slate-200/80 flex items-center justify-center text-xs text-slate-500">
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span class="font-semibold text-slate-700">ExamVault MCQ Suite</span>
+              <span>&bull;</span>
+              <span>LaTeX, Code &amp; Diagrams Ready</span>
+              <span>&bull;</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">v2.4 Offline &amp; PWA</span>
+            </div>
+          </footer>
         </div>
       `;
 
       document.getElementById('home-cta-practice').addEventListener('click', () => navigateTo('practice'));
       document.getElementById('home-cta-exam').addEventListener('click', () => navigateTo('exam'));
-      document.getElementById('home-cta-add').addEventListener('click', () => openQuestionEditorModal());
       document.getElementById('home-view-all-bank').addEventListener('click', () => {
+        state.bankFilterSource = 'ALL';
+        state.bankFilterSubject = 'ALL';
+        state.bankFilterTopic = 'ALL';
+        state.bankGroupBy = 'subject';
+        navigateTo('bank');
+      });
+      document.getElementById('home-view-all-topics').addEventListener('click', () => {
         state.bankFilterSource = 'ALL';
         state.bankFilterSubject = 'ALL';
         state.bankFilterTopic = 'ALL';
@@ -3499,14 +3912,20 @@ self.addEventListener('fetch', (e) => {
       document.getElementById('home-view-all-hist').addEventListener('click', () => navigateTo('history'));
       document.getElementById('home-empty-exam-btn')?.addEventListener('click', () => navigateTo('exam'));
 
-      main.querySelectorAll('.home-go-card').forEach((btn) => {
-        btn.addEventListener('click', () => navigateTo(btn.dataset.homeGo));
-      });
       main.querySelectorAll('.home-subj-chip').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.bankFilterSource = 'ALL';
           state.bankFilterSubject = btn.dataset.subjJump;
           state.bankFilterTopic = 'ALL';
+          state.bankGroupBy = 'subject';
+          navigateTo('bank');
+        });
+      });
+      main.querySelectorAll('.home-topic-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.bankFilterSource = 'ALL';
+          state.bankFilterSubject = 'ALL';
+          state.bankFilterTopic = btn.dataset.topicJump;
           state.bankGroupBy = 'subject';
           navigateTo('bank');
         });
@@ -3534,14 +3953,38 @@ self.addEventListener('fetch', (e) => {
     // =========================================================================
     // NAVIGATION & APP RENDER LOOP
     // =========================================================================
+    function closeFabMenu() {
+      const menu = document.getElementById('fab-menu');
+      const icon = document.getElementById('fab-plus-icon');
+      if (menu) {
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+      }
+      if (icon) icon.classList.remove('rotate-45');
+    }
+
     function renderApp(animate = false) {
-      // Update nav active states (keep font-semibold consistent to prevent width shift)
+      // Update nav active states for desktop and floating bottom mobile nav
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         const isActive = btn.dataset.nav === state.currentPage;
-        btn.className = isActive
-          ? 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700 transition-colors'
-          : 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors';
+        if (btn.closest('#mobile-bottom-nav')) {
+          btn.className = isActive
+            ? 'nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold bg-indigo-50 text-indigo-700 transition-colors'
+            : 'nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100/70 transition-colors';
+        } else {
+          btn.className = isActive
+            ? 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-indigo-50 text-indigo-700 transition-colors'
+            : 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors';
+        }
       });
+
+      // Show floating + button only on Home, Bank, History, About (hide on Practice & Exam)
+      const fabContainer = document.getElementById('fab-container');
+      if (fabContainer) {
+        const hideFab = state.currentPage === 'practice' || state.currentPage === 'exam';
+        fabContainer.classList.toggle('hidden', hideFab);
+        closeFabMenu();
+      }
 
       const main = document.getElementById('app-main');
       if (state.currentPage === 'home') renderHomePage(main);
@@ -3549,6 +3992,7 @@ self.addEventListener('fetch', (e) => {
       else if (state.currentPage === 'practice') renderPracticePage(main);
       else if (state.currentPage === 'exam') renderExamPage(main);
       else if (state.currentPage === 'history') renderHistoryPage(main);
+      else if (state.currentPage === 'bulk') renderBulkManagePage(main);
       else if (state.currentPage === 'about') renderAboutPage(main);
 
       if (!animate) {
@@ -3615,7 +4059,7 @@ self.addEventListener('fetch', (e) => {
       if (modalRoot && !modalRoot.classList.contains('hidden')) {
         closeModal();
       }
-      const validPages = ['home', 'bank', 'practice', 'exam', 'history', 'about'];
+      const validPages = ['home', 'bank', 'practice', 'exam', 'history', 'bulk', 'about'];
       const hashPage = (location.hash || '').replace('#', '');
       const targetPage = (e.state && e.state.page) ? e.state.page : (validPages.includes(hashPage) ? hashPage : null);
 
@@ -3636,7 +4080,6 @@ self.addEventListener('fetch', (e) => {
         if (e.state && e.state.examPhase && state.exam.phase !== 'running') {
           state.exam.phase = e.state.examPhase;
         }
-        document.getElementById('mobile-nav').classList.add('hidden');
         renderApp(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -3673,7 +4116,6 @@ self.addEventListener('fetch', (e) => {
           showToast('An exam is currently running. Submit or finish it before leaving.', 'warning');
           return;
         }
-        document.getElementById('mobile-nav').classList.add('hidden');
         navigateTo(btn.dataset.nav);
       });
     });
@@ -3683,12 +4125,110 @@ self.addEventListener('fetch', (e) => {
         showToast('An exam is currently running. Submit or finish it before leaving.', 'warning');
         return;
       }
-      document.getElementById('mobile-nav').classList.add('hidden');
       navigateTo('home');
     });
 
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-nav').classList.toggle('hidden');
+    const THEME_STORAGE_KEY = 'examvault_theme_v1';
+    function applyTheme(themeName) {
+      const valid = ['light', 'dark', 'sepia', 'greyscale'];
+      const chosen = valid.includes(themeName) ? themeName : 'light';
+      if (chosen === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', chosen);
+      }
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, chosen);
+      } catch (e) {}
+      document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
+        const active = btn.dataset.themeChoice === chosen;
+        btn.className = active
+          ? 'theme-choice-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-500 bg-indigo-50 text-indigo-700 text-left flex items-center gap-1.5 ring-1 ring-indigo-200'
+          : 'theme-choice-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 text-left flex items-center gap-1.5';
+      });
+    }
+
+    // Apply saved theme immediately
+    try {
+      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+    } catch (e) {
+      applyTheme('light');
+    }
+
+    document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyTheme(btn.dataset.themeChoice);
+      });
+    });
+
+    function closeSettingsMenu() {
+      const dd = document.getElementById('settings-dropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+
+    document.getElementById('settings-menu-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeFabMenu();
+      document.getElementById('settings-dropdown').classList.toggle('hidden');
+    });
+    document.getElementById('set-bulk-manage').addEventListener('click', () => {
+      closeSettingsMenu();
+      if (state.exam.phase === 'running') {
+        showToast('An exam is currently running. Submit or finish it before leaving.', 'warning');
+        return;
+      }
+      navigateTo('bulk');
+    });
+    document.getElementById('set-backup-q').addEventListener('click', () => {
+      closeSettingsMenu();
+      openEncryptedBackupModal('questions');
+    });
+    document.getElementById('set-restore-q').addEventListener('click', () => {
+      closeSettingsMenu();
+      openEncryptedRestoreModal('questions');
+    });
+    document.getElementById('set-backup-e').addEventListener('click', () => {
+      closeSettingsMenu();
+      openEncryptedBackupModal('exams');
+    });
+    document.getElementById('set-restore-e').addEventListener('click', () => {
+      closeSettingsMenu();
+      openEncryptedRestoreModal('exams');
+    });
+    document.getElementById('set-about').addEventListener('click', () => {
+      closeSettingsMenu();
+      if (state.exam.phase === 'running') {
+        showToast('An exam is currently running. Submit or finish it before leaving.', 'warning');
+        return;
+      }
+      navigateTo('about');
+    });
+    document.addEventListener('click', (e) => {
+      const sw = document.getElementById('settings-wrap');
+      if (sw && !sw.contains(e.target)) closeSettingsMenu();
+    });
+
+    // Floating Action Button (+) events
+    document.getElementById('fab-toggle-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const menu = document.getElementById('fab-menu');
+      const icon = document.getElementById('fab-plus-icon');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      menu.classList.toggle('flex', isHidden);
+      icon.classList.toggle('rotate-45', isHidden);
+    });
+    document.getElementById('fab-add-question').addEventListener('click', () => {
+      closeFabMenu();
+      openQuestionEditorModal();
+    });
+    document.getElementById('fab-bulk-import').addEventListener('click', () => {
+      closeFabMenu();
+      openBulkImportModal();
+    });
+    document.addEventListener('click', (e) => {
+      const fab = document.getElementById('fab-container');
+      if (fab && !fab.contains(e.target)) closeFabMenu();
     });
 
     // Initial render once DOM + deferred scripts are ready
